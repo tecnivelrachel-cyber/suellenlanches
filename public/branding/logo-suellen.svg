@@ -1,10 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#ffc714"/>
-  <circle cx="256" cy="256" r="196" fill="#3d1512"/>
-  <circle cx="256" cy="256" r="178" fill="none" stroke="#ffc714" stroke-width="6"/>
-  <text x="256" y="270" font-family="Georgia, serif" font-size="150" font-weight="bold"
-        fill="#d51f26" text-anchor="middle" stroke="#fdf6e3" stroke-width="6"
-        paint-order="stroke">Suellen</text>
-  <text x="256" y="340" font-family="Arial, sans-serif" font-size="34" font-weight="bold"
-        fill="#ffc714" text-anchor="middle" letter-spacing="2">LANCHONETE &amp; PIZZARIA</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Suellen Lanchonete e Pizzaria">
+  <defs>
+    <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffdc5e"/>
+      <stop offset="0.5" stop-color="#ffc714"/>
+      <stop offset="1" stop-color="#e3a505"/>
+    </linearGradient>
+    <linearGradient id="vermelho" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8332c"/>
+      <stop offset="1" stop-color="#b81219"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Medalhão -->
+  <circle cx="256" cy="256" r="240" fill="url(#ouro)"/>
+  <circle cx="256" cy="256" r="226" fill="#a8161c"/>
+  <circle cx="256" cy="256" r="212" fill="#3d1512"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="url(#ouro)" stroke-width="5"/>
+
+  <!-- Coroa, acima da pizza -->
+  <g>
+    <path d="M214 82 L227 110 L241 76 L256 108 L271 76 L285 110 L298 82 L292 126 L220 126 Z"
+          fill="url(#ouro)" stroke="#8a6400" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="214" cy="78" r="6" fill="url(#ouro)" stroke="#8a6400" stroke-width="1.8"/>
+    <circle cx="256" cy="71" r="7" fill="url(#ouro)" stroke="#8a6400" stroke-width="1.8"/>
+    <circle cx="298" cy="78" r="6" fill="url(#ouro)" stroke="#8a6400" stroke-width="1.8"/>
+  </g>
+
+  <!-- Três fatias de pizza, abaixo da coroa -->
+  <g transform="translate(256 206)">
+    <path d="M-66 -4 A66 66 0 0 1 66 -4 L0 62 Z" fill="#e0a03c"/>
+    <g stroke="#c07d14" stroke-width="2.6">
+      <path d="M-62 -2 A62 62 0 0 1 -18 -44 L0 54 Z" fill="url(#ouro)"/>
+      <path d="M-18 -44 A62 62 0 0 1 18 -44 L0 54 Z" fill="url(#ouro)"/>
+      <path d="M18 -44 A62 62 0 0 1 62 -2 L0 54 Z" fill="url(#ouro)"/>
+    </g>
+    <g fill="#e8332c" stroke="#9d1015" stroke-width="1.4">
+      <circle cx="-36" cy="-6" r="8"/><circle cx="-12" cy="16" r="6.5"/>
+      <circle cx="14" cy="-12" r="7.5"/><circle cx="38" cy="4" r="7"/>
+      <circle cx="0" cy="-26" r="6"/>
+    </g>
+    <g fill="#2f7d32">
+      <ellipse cx="-22" cy="24" rx="5.5" ry="3" transform="rotate(-22 -22 24)"/>
+      <ellipse cx="28" cy="-22" rx="5.5" ry="3" transform="rotate(18 28 -22)"/>
+    </g>
+  </g>
+
+  <!-- Nome -->
+  <text x="256" y="336" text-anchor="middle"
+        font-family="Georgia, 'Times New Roman', serif" font-size="104" font-style="italic" font-weight="bold"
+        fill="url(#vermelho)" stroke="#fdf6e3" stroke-width="10" paint-order="stroke"
+        letter-spacing="-2">Suellen</text>
+
+  <!-- Faixa -->
+  <path d="M126 362 L386 362 L372 398 L140 398 Z" fill="url(#ouro)" stroke="#8a6400" stroke-width="2"/>
+  <text x="256" y="386" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold"
+        fill="#3d1512" letter-spacing="0.5">LANCHONETE &amp; PIZZARIA</text>
+
+  <!-- Filete decorativo (cor sólida: gradiente em linha horizontal tem bbox de altura zero) -->
+  <path d="M182 424 L240 424 M272 424 L330 424" stroke="#e3a505" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="256" cy="424" r="5" fill="#ffc714"/>
 </svg>

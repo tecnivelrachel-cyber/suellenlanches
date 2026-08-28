@@ -86,6 +86,15 @@ WhatsApp, banners, cupons e formas de pagamento.
 - **A logo tem um único ponto de troca:** `store.logo`. Substitua o arquivo em
   `public/branding/` (ou mude o caminho) e ele muda em todo o site.
 
+  A marca atual é um desenho vetorial **provisório** (`logo-suellen.svg`), feito
+  na paleta da casa enquanto a logomarca oficial em alta resolução não chega.
+  Para trocar, sobrescreva `public/branding/logo-suellen.png` — o nome já é o que
+  `store.logo` aponta. Depois regenere o ícone menor do PWA:
+
+  ```bash
+  node -e "require('sharp')('public/branding/logo-suellen.png').resize(192,192).png().toFile('public/branding/logo-suellen-192.png')"
+  ```
+
 ## Painel
 
 `/admin` — separado da experiência do cliente. Edita nome, descrição, preço,

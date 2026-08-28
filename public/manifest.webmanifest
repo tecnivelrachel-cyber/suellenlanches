@@ -8,7 +8,23 @@
   "theme_color": "#d51f26",
   "lang": "pt-BR",
   "icons": [
-    { "src": "/branding/logo-suellen.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/branding/logo-suellen.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "/branding/logo-suellen-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/branding/logo-suellen.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/branding/logo-suellen.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
