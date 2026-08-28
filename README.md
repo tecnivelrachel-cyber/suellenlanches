@@ -63,6 +63,17 @@ Produtos com o mesmo nome em categorias diferentes — o caso de **Pizzas** e
 **Pizza 4 Sabores** — são marcados com `possibleDuplicate: true` e **mantidos**,
 porque os preços costumam representar regras distintas.
 
+## Otimização de imagens
+
+```bash
+npm run images
+```
+
+Gera as variantes `-300`, `-600` e `-1200` em WebP e AVIF para qualquer foto
+solta em `public/products/`. Reduz sem ampliar — uma foto pequena não vira uma
+variante grande e borrada — e pula o que já está atualizado. Rode depois de
+trocar uma foto pelo painel.
+
 ## Configuração da loja
 
 Tudo em `src/data/store.json`: horários, pedido mínimo, taxa, telefone,
