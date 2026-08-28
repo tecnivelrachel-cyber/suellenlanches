@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    name: Build e verificação de tipos
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Verificar tipos
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npx next build
+
+      - name: Validar scripts de migração
+        run: |
+          node --check scripts/migrate-jotaja.mjs
+          node --check scripts/optimize-images.mjs
+
+      - name: Validar dados da loja
+        run: |
+          node -e "
+            const store = require('./src/data/store.json');
+            const catalog = require('./src/data/catalog.json');
+            const fail = (m) => { console.error('ERRO:', m); process.exit(1); };
+
+            if (!Array.isArray(catalog.categories) || !Array.isArray(catalog.products)) {
+              fail('catalog.json precisa ter categories[] e products[]');
+            }
+
+            // Nenhuma imagem pode apontar para o sistema antigo: o site tem de
+            // funcionar mesmo com o jotaja.com fora do ar.
+            const externas = catalog.products.filter(
+              (p) => p.localImageUrl && !p.localImageUrl.startsWith('/')
+            );
+            if (externas.length > 0) fail('localImageUrl externa em: ' + externas.map((p) => p.name).join(', '));
+
+            // Todo produto precisa apontar para uma categoria existente.
+            const ids = new Set(catalog.categories.map((c) => c.id));
+            const orfaos = catalog.products.filter((p) => !ids.has(p.categoryId));
+            if (orfaos.length > 0) fail('produto sem categoria válida: ' + orfaos.map((p) => p.name).join(', '));
+
+            // Pix só pode ser oferecido com chave cadastrada.
+            const pix = store.paymentMethods.find((m) => m.id === 'pix');
+            if (pix && pix.enabled && !store.pixKey) fail('Pix habilitado sem pixKey em store.json');
+
+            console.log('OK -', catalog.categories.length, 'categorias,', catalog.products.length, 'produtos');
+          "
