@@ -1,0 +1,35 @@
+{
+  "name": "Suellen Lanchonete e Pizzaria",
+  "tagline": "Lanches, pizzas e porções feitas na hora",
+  "logo": "/branding/logo-suellen.png",
+  "phone": "",
+  "whatsapp": "",
+  "address": "",
+  "minimumOrder": 5,
+  "deliveryFee": 0,
+  "deliveryTimeMin": 50,
+  "deliveryTimeMax": 70,
+  "pickupEnabled": true,
+  "deliveryEnabled": true,
+  "schedulingEnabled": false,
+  "pixKey": "",
+  "pixKeyOwner": "",
+  "paymentMethods": [
+    { "id": "pix", "label": "Pix", "enabled": false },
+    { "id": "cash", "label": "Dinheiro", "enabled": false },
+    { "id": "card_on_delivery", "label": "Cartão na entrega", "enabled": false },
+    { "id": "card_online", "label": "Cartão online", "enabled": false }
+  ],
+  "openingHours": [
+    { "weekday": 0, "ranges": [] },
+    { "weekday": 1, "ranges": [] },
+    { "weekday": 2, "ranges": [] },
+    { "weekday": 3, "ranges": [] },
+    { "weekday": 4, "ranges": [] },
+    { "weekday": 5, "ranges": [] },
+    { "weekday": 6, "ranges": [] }
+  ],
+  "banners": [],
+  "coupons": [],
+  "timezoneOffsetMinutes": -180
+}

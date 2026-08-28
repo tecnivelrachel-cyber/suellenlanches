@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#ffc714"/>
+  <circle cx="256" cy="256" r="196" fill="#3d1512"/>
+  <circle cx="256" cy="256" r="178" fill="none" stroke="#ffc714" stroke-width="6"/>
+  <text x="256" y="270" font-family="Georgia, serif" font-size="150" font-weight="bold"
+        fill="#d51f26" text-anchor="middle" stroke="#fdf6e3" stroke-width="6"
+        paint-order="stroke">Suellen</text>
+  <text x="256" y="340" font-family="Arial, sans-serif" font-size="34" font-weight="bold"
+        fill="#ffc714" text-anchor="middle" letter-spacing="2">LANCHONETE &amp; PIZZARIA</text>
+</svg>
